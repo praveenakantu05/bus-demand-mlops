@@ -1,5 +1,5 @@
 name: CI - Bus Demand MLOps
-on: [push, pull_request, workflow_dispatch]
+on: [push, workflow_dispatch]
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -7,10 +7,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.13"
+      - name: Show repository files
+        run: ls -R src app tests data || ls -la
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Run Prefect pipeline (data -> features -> train -> register)
-        run: python src/pipeline.py
+        run: |
+          rm -rf mlflow.db mlruns
+          python src/pipeline.py
       - name: Run tests (prediction + input validation)
-        run: pytest -v tests/
+        run: python -m pytest -v tests/
