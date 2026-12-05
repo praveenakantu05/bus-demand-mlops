@@ -1,0 +1,11 @@
+$ curl http://127.0.0.1:8000/health
+{"status":"ok","model":"bus_demand_model@production (trained on V2)"}
+
+$ curl -X POST /predict  (ROUTINE trip)
+{"estimated_passengers":41,"condition":"routine"}
+
+$ curl -X POST /predict  (FESTIVAL trip)
+{"estimated_passengers":86,"condition":"festival"}
+
+$ curl -X POST /predict  (INVALID: negative history)
+{"detail":[{"type":"greater_than_equal","loc":["body","prev_trip_passengers"],"msg":"Input should be greater than or equal to 0","input":-5,"ctx":{"ge":0}}]}

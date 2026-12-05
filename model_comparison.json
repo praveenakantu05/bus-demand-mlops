@@ -1,0 +1,111 @@
+{
+  "v1_LinearRegression": {
+    "registry_version": 1,
+    "params": {},
+    "validation": {
+      "MAE": 3.853,
+      "RMSE": 4.822,
+      "R2": 0.888
+    },
+    "holdout": {
+      "overall": {
+        "MAE": 7.098,
+        "RMSE": 10.191,
+        "R2": 0.823
+      },
+      "routine": {
+        "MAE": 3.538,
+        "RMSE": 4.529,
+        "R2": 0.844
+      },
+      "festival": {
+        "MAE": 13.03,
+        "RMSE": 15.58,
+        "R2": 0.586
+      }
+    }
+  },
+  "v2_LinearRegression": {
+    "registry_version": 2,
+    "params": {},
+    "validation": {
+      "MAE": 3.781,
+      "RMSE": 4.6,
+      "R2": 0.946
+    },
+    "holdout": {
+      "overall": {
+        "MAE": 3.879,
+        "RMSE": 4.84,
+        "R2": 0.96
+      },
+      "routine": {
+        "MAE": 3.386,
+        "RMSE": 4.265,
+        "R2": 0.861
+      },
+      "festival": {
+        "MAE": 4.699,
+        "RMSE": 5.669,
+        "R2": 0.945
+      }
+    }
+  },
+  "production_model": "v2_LinearRegression",
+  "v2_tuning_validation": [
+    {
+      "model": "LinearRegression",
+      "params": "{}",
+      "MAE": 3.781,
+      "RMSE": 4.6,
+      "R2": 0.946
+    },
+    {
+      "model": "RandomForest",
+      "params": "{'n_estimators': 100, 'max_depth': 6, 'random_state': 42}",
+      "MAE": 4.041,
+      "RMSE": 5.041,
+      "R2": 0.935
+    },
+    {
+      "model": "RandomForest",
+      "params": "{'n_estimators': 100, 'max_depth': 10, 'random_state': 42}",
+      "MAE": 4.14,
+      "RMSE": 5.112,
+      "R2": 0.933
+    },
+    {
+      "model": "RandomForest",
+      "params": "{'n_estimators': 100, 'max_depth': None, 'random_state': 42}",
+      "MAE": 4.179,
+      "RMSE": 5.144,
+      "R2": 0.932
+    },
+    {
+      "model": "RandomForest",
+      "params": "{'n_estimators': 200, 'max_depth': 6, 'random_state': 42}",
+      "MAE": 4.044,
+      "RMSE": 5.027,
+      "R2": 0.935
+    },
+    {
+      "model": "RandomForest",
+      "params": "{'n_estimators': 200, 'max_depth': 10, 'random_state': 42}",
+      "MAE": 4.127,
+      "RMSE": 5.095,
+      "R2": 0.933
+    },
+    {
+      "model": "RandomForest",
+      "params": "{'n_estimators': 200, 'max_depth': None, 'random_state': 42}",
+      "MAE": 4.128,
+      "RMSE": 5.077,
+      "R2": 0.934
+    }
+  ],
+  "baseline_v1_on_v2_festival_validation": {
+    "MAE": 12.856,
+    "RMSE": 14.938,
+    "R2": -0.57
+  }
+}

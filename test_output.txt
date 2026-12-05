@@ -1,0 +1,6 @@
+tests/test_api.py::test_health PASSED                                    [ 20%]
+tests/test_api.py::test_predict_routine PASSED                           [ 40%]
+tests/test_api.py::test_predict_festival PASSED                          [ 60%]
+tests/test_api.py::test_negative_history_rejected PASSED                 [ 80%]
+tests/test_api.py::test_invalid_trip_rejected PASSED                     [100%]
+========================= 5 passed, 1 warning in 1.40s =========================

@@ -1,0 +1,23 @@
+artifact_path: /tmp/b/bus-demand-mlops/mlruns/1/models/m-b626b199e1b64b3b980e6ecfdecc3370/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.13.18
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+mlflow_version: 3.18.0
+model_id: m-b626b199e1b64b3b980e6ecfdecc3370
+model_size_bytes: 3740
+model_uuid: m-b626b199e1b64b3b980e6ecfdecc3370
+prompts: null
+run_id: dcf65b1c269147a8a7d5dfd572110556
+utc_time_created: '2026-12-05 04:44:21.037412'

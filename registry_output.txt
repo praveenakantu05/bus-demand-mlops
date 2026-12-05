@@ -1,0 +1,3 @@
+Version 1: run_name=v1_LinearRegression, aliases=[], val_MAE=3.853, holdout_MAE=7.098
+Version 2: run_name=v2_LinearRegression, aliases=['production'], val_MAE=3.781, holdout_MAE=3.879
+production -> 2

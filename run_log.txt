@@ -1,0 +1,164 @@
+2026/12/05 10:14:13 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/05 10:14:13 INFO mlflow.store.db.utils: Updating database tables
+2026/12/05 10:14:13 INFO mlflow.tracking.fluent: Experiment with name 'bus_demand' does not exist. Creating a new experiment.
+10:14:15.382 | INFO    | prefect - Starting temporary server on http://127.0.0.1:8022
+See https://www.prefect.io/docs/v3/concepts/server#how-to-guides for more information on running a dedicated Prefect server.
+10:14:19.191 | ERROR   | prefect.server.services.telemetry - Failed to send telemetry: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+10:14:19.252 | INFO    | Flow run 'realistic-bull' - Beginning flow run 'realistic-bull' for flow 'bus-demand-mlops'
+{
+  "v1": {
+    "rows": 250,
+    "desc": "Routine travel only"
+  },
+  "v2": {
+    "rows": 350,
+    "added": 100,
+    "desc": "V1 + 100 festival records: higher demand, shifted to evenings/weekends, R5 surge, event level up to 3"
+  },
+  "holdout": {
+    "rows": 80,
+    "routine": 50,
+    "festival": 30,
+    "desc": "Reserved before training, never used for fitting or tuning"
+  }
+}
+10:14:19.333 | INFO    | Task run 'generate-cd9' - Finished in state Completed()
+10:14:19.354 | INFO    | Task run 'make_features-051' - Finished in state Completed()
+10:14:19.411 | INFO    | Task run 'train-97f' - Finished in state Completed()
+10:14:19.443 | INFO    | Task run 'train-2c3' - Finished in state Completed()
+LinearRegression {} {'MAE': 3.781, 'RMSE': 4.6, 'R2': 0.946}
+10:14:19.586 | INFO    | Task run 'train-36c' - Finished in state Completed()
+RandomForest {'n_estimators': 100, 'max_depth': 6, 'random_state': 42} {'MAE': 4.041, 'RMSE': 5.041, 'R2': 0.935}
+10:14:19.751 | INFO    | Task run 'train-54e' - Finished in state Completed()
+RandomForest {'n_estimators': 100, 'max_depth': 10, 'random_state': 42} {'MAE': 4.14, 'RMSE': 5.112, 'R2': 0.933}
+10:14:19.929 | INFO    | Task run 'train-6aa' - Finished in state Completed()
+RandomForest {'n_estimators': 100, 'max_depth': None, 'random_state': 42} {'MAE': 4.179, 'RMSE': 5.144, 'R2': 0.932}
+10:14:20.194 | INFO    | Task run 'train-642' - Finished in state Completed()
+RandomForest {'n_estimators': 200, 'max_depth': 6, 'random_state': 42} {'MAE': 4.044, 'RMSE': 5.027, 'R2': 0.935}
+10:14:20.530 | INFO    | Task run 'train-ad5' - Finished in state Completed()
+RandomForest {'n_estimators': 200, 'max_depth': 10, 'random_state': 42} {'MAE': 4.127, 'RMSE': 5.095, 'R2': 0.933}
+10:14:20.856 | INFO    | Task run 'train-f6f' - Finished in state Completed()
+RandomForest {'n_estimators': 200, 'max_depth': None, 'random_state': 42} {'MAE': 4.128, 'RMSE': 5.077, 'R2': 0.934}
+10:14:20.908 | INFO    | Task run 'evaluate_holdout-9b0' - Finished in state Completed()
+2026/12/05 10:14:21 WARNING mlflow.sklearn: Saving scikit-learn models in the pickle or cloudpickle format requires exercising caution because these formats rely on Python's object serialization mechanism, which can execute arbitrary code during deserialization. The recommended safe alternative is the 'skops' format. For more information, see: https://scikit-learn.org/stable/model_persistence.html
+Successfully registered model 'bus_demand_model'.
+Created version '1' of model 'bus_demand_model'.
+10:14:24.360 | INFO    | Task run 'register-4a7' - Finished in state Completed()
+10:14:24.392 | INFO    | Task run 'evaluate_holdout-19b' - Finished in state Completed()
+2026/12/05 10:14:24 WARNING mlflow.sklearn: Saving scikit-learn models in the pickle or cloudpickle format requires exercising caution because these formats rely on Python's object serialization mechanism, which can execute arbitrary code during deserialization. The recommended safe alternative is the 'skops' format. For more information, see: https://scikit-learn.org/stable/model_persistence.html
+Registered model 'bus_demand_model' already exists. Creating a new version of this model...
+Created version '2' of model 'bus_demand_model'.
+10:14:26.872 | INFO    | Task run 'register-7fa' - Finished in state Completed()
+{
+  "v1_LinearRegression": {
+    "registry_version": 1,
+    "params": {},
+    "validation": {
+      "MAE": 3.853,
+      "RMSE": 4.822,
+      "R2": 0.888
+    },
+    "holdout": {
+      "overall": {
+        "MAE": 7.098,
+        "RMSE": 10.191,
+        "R2": 0.823
+      },
+      "routine": {
+        "MAE": 3.538,
+        "RMSE": 4.529,
+        "R2": 0.844
+      },
+      "festival": {
+        "MAE": 13.03,
+        "RMSE": 15.58,
+        "R2": 0.586
+      }
+    }
+  },
+  "v2_LinearRegression": {
+    "registry_version": 2,
+    "params": {},
+    "validation": {
+      "MAE": 3.781,
+      "RMSE": 4.6,
+      "R2": 0.946
+    },
+    "holdout": {
+      "overall": {
+        "MAE": 3.879,
+        "RMSE": 4.84,
+        "R2": 0.96
+      },
+      "routine": {
+        "MAE": 3.386,
+        "RMSE": 4.265,
+        "R2": 0.861
+      },
+      "festival": {
+        "MAE": 4.699,
+        "RMSE": 5.669,
+        "R2": 0.945
+      }
+    }
+  },
+  "production_model": "v2_LinearRegression",
+  "v2_tuning_validation": [
+    {
+      "model": "LinearRegression",
+      "params": "{}",
+      "MAE": 3.781,
+      "RMSE": 4.6,
+      "R2": 0.946
+    },
+    {
+      "model": "RandomForest",
+      "params": "{'n_estimators': 100, 'max_depth': 6, 'random_state': 42}",
+      "MAE": 4.041,
+      "RMSE": 5.041,
+      "R2": 0.935
+    },
+    {
+      "model": "RandomForest",
+      "params": "{'n_estimators': 100, 'max_depth': 10, 'random_state': 42}",
+      "MAE": 4.14,
+      "RMSE": 5.112,
+      "R2": 0.933
+    },
+    {
+      "model": "RandomForest",
+      "params": "{'n_estimators': 100, 'max_depth': None, 'random_state': 42}",
+      "MAE": 4.179,
+      "RMSE": 5.144,
+      "R2": 0.932
+    },
+    {
+      "model": "RandomForest",
+      "params": "{'n_estimators': 200, 'max_depth': 6, 'random_state': 42}",
+      "MAE": 4.044,
+      "RMSE": 5.027,
+      "R2": 0.935
+    },
+    {
+      "model": "RandomForest",
+      "params": "{'n_estimators': 200, 'max_depth': 10, 'random_state': 42}",
+      "MAE": 4.127,
+      "RMSE": 5.095,
+      "R2": 0.933
+    },
+    {
+      "model": "RandomForest",
+      "params": "{'n_estimators': 200, 'max_depth': None, 'random_state': 42}",
+      "MAE": 4.128,
+      "RMSE": 5.077,
+      "R2": 0.934
+    }
+  ],
+  "baseline_v1_on_v2_festival_validation": {
+    "MAE": 12.856,
+    "RMSE": 14.938,
+    "R2": -0.57
+  }
+}
+10:14:26.905 | INFO    | Flow run 'realistic-bull' - Finished in state Completed()
+10:14:26.913 | INFO    | prefect - Stopping temporary server on http://127.0.0.1:8022

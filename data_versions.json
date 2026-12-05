@@ -1,0 +1,17 @@
+{
+  "v1": {
+    "rows": 250,
+    "desc": "Routine travel only"
+  },
+  "v2": {
+    "rows": 350,
+    "added": 100,
+    "desc": "V1 + 100 festival records: higher demand, shifted to evenings/weekends, R5 surge, event level up to 3"
+  },
+  "holdout": {
+    "rows": 80,
+    "routine": 50,
+    "festival": 30,
+    "desc": "Reserved before training, never used for fitting or tuning"
+  }
+}
